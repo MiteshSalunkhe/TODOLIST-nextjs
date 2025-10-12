@@ -1,0 +1,72 @@
+pipeline {
+
+    agent any
+ 
+    stages {
+
+        stage('Checkout') {
+
+            steps {
+
+                git branch:, credentialsId:  
+
+            }
+
+        }
+ 
+        stage('Install Dependencies') {
+
+            steps {
+
+                echo 'Installing npm dependencies...'
+
+                bat 'npm install'
+
+            }
+
+        }
+ 
+        stage('Build') {
+
+            steps {
+
+                echo 'Building React app...'
+
+                bat 'npm run build'
+
+            }
+
+        }
+ 
+        stage('Deploy') {
+
+            steps {
+
+                echo 'Deploying React app...'
+
+                bat 'npm run start'
+	
+            }
+
+        }
+
+    }
+ 
+    post {
+
+        success {
+
+            echo 'Build, test and deploy completed successfully!'
+
+        }
+
+        failure {
+
+            echo 'Pipeline failed!'
+
+        }
+
+    }
+
+}
+ 
