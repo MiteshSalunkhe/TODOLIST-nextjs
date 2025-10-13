@@ -64,7 +64,7 @@ const App = () => {
                     color: 'green',
                 }}
             >
-                Geeksforgeeks
+                
             </div>
             <div
                 style={{
